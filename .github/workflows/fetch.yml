@@ -1,4 +1,3 @@
-
 name: fetch-app
 on: push
 permissions:
@@ -9,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: test ! -f index.html
-      - run: curl -fsSL -o mirqa.zip "https://tmpfiles.org/dl/1797012055.07ad2909070cd087/wbAvObZIYces/mirqa.zip"
+      - run: curl -fsSL -o mirqa.zip "https://raw.githubusercontent.com/moha123sv-alt/mirqa/main/mirqa.zip"
       - run: unzip -o mirqa.zip
       - run: |
           git config user.name github-actions
