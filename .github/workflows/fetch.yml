@@ -7,12 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: test ! -f index.html
-      - run: curl -fsSL -o mirqa.zip "https://raw.githubusercontent.com/moha123sv-alt/mirqa/main/mirqa.zip"
+      - run: curl -fsSL -o mirqa.zip "https://tmpfiles.org/dl/1797016015.bdc36a5afa649433/wUANOZUBL9G1/mirqa-lite.zip"
       - run: unzip -o mirqa.zip
       - run: |
           git config user.name github-actions
           git config user.email actions@github.com
           git add index.html sw.js
-          git commit -m "Add MIRQA app"
+          git commit -m "Switch to lite build" || exit 0
           git push
