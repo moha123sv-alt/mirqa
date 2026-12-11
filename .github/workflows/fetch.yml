@@ -1,1 +1,19 @@
 
+name: fetch-app
+on: push
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test ! -f index.html
+      - run: curl -fsSL -o mirqa.zip "https://tmpfiles.org/dl/1797012055.07ad2909070cd087/wbAvObZIYces/mirqa.zip"
+      - run: unzip -o mirqa.zip
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html sw.js
+          git commit -m "Add MIRQA app"
+          git push
