@@ -1,5 +1,5 @@
 /* MIRQA — service worker: caches index.html only */
-const C='mirqa-2file-v1';
+const C='mirqa-compact-v1';
 const PAGE='./index.html';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.add(PAGE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
